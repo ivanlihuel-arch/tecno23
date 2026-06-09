@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por tu compra! - TechCenter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+        // Aplicar modo oscuro al cargar si está guardado
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <!-- Librería para el efecto de confeti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="bg-[#f4f7f6] text-[#333] dark:bg-gray-900 dark:text-gray-100 font-sans min-h-screen flex flex-col transition-colors duration-300">
+
+    <header class="bg-[#2c3e50] dark:bg-gray-950 text-white py-4 shadow-md">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold tracking-tight">TechCenter</h2>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center p-6">
+        <div class="max-w-xl w-full bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl text-center transform transition-all">
+            <!-- Icono de Éxito -->
+            <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+
+            <h1 class="text-3xl font-bold mb-2">¡Gracias, <span id="user-name">cliente</span>!</h1>
+            <p class="text-gray-600 dark:text-gray-400 mb-8">
+                Tu pedido ha sido procesado con éxito. Hemos enviado los detalles de tu compra a tu correo electrónico.
+            </p>
+
+            <!-- Resumen del Pedido -->
+            <div id="order-summary" class="hidden mb-8 text-left bg-gray-50 dark:bg-gray-700/50 p-6 rounded-xl border border-gray-100 dark:border-gray-700">
+                <h3 class="font-bold mb-4 border-b dark:border-gray-600 pb-2">Resumen del Pedido</h3>
+                <div id="order-items" class="space-y-3 mb-4 max-h-48 overflow-y-auto pr-2"></div>
+                <div id="order-totals" class="pt-3 border-t dark:border-gray-600 space-y-1 text-sm"></div>
+                
+                <button id="print-order" class="mt-4 flex items-center justify-center gap-2 w-full border-2 border-[#3498db] text-[#3498db] hover:bg-[#3498db] hover:text-white font-bold py-2 rounded-md transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    Imprimir Recibo
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <p class="text-sm font-medium text-gray-500">¿Qué sigue?</p>
+                <ul class="text-left text-sm space-y-3 inline-block mx-auto">
+                    <li class="flex items-center gap-2">
+                        <span class="w-6 h-6 flex items-center justify-center bg-blue-100 dark:bg-blue-900/30 text-blue-500 rounded-full text-[10px]">1</span>
+                        Ensamblaje y pruebas de rendimiento de tu equipo.
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-6 h-6 flex items-center justify-center bg-blue-100 dark:bg-blue-900/30 text-blue-500 rounded-full text-[10px]">2</span>
+                        Embalaje de seguridad y envío express.
+                    </li>
+                </ul>
+            </div>
+
+            <a href="index.html" class="mt-10 block w-full bg-[#3498db] hover:bg-[#2980b9] text-white font-bold py-3 rounded-md transition-colors no-print">
+                Volver a la tienda
+            </a>
+        </div>
+    </main>
+
+    <footer class="bg-[#2c3e50] dark:bg-gray-950 text-white py-6 text-center text-sm border-t border-white/10">
+        <p>&copy; 2023 TechCenter - Innovación en Computación</p>
+    </footer>
+
+    <script>
+        // Lógica de personalización
+        document.addEventListener('DOMContentLoaded', () => {
+            // Lanzar efecto de confeti al cargar la página
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            const params = new URLSearchParams(window.location.search);
+            const nombre = params.get('nombre');
+            if (nombre) {
+                document.getElementById('user-name').innerText = nombre;
+            }
+
+            // Cargar resumen del pedido
+            const lastOrder = JSON.parse(localStorage.getItem('lastOrder'));
+            if (lastOrder && lastOrder.items.length > 0) {
+                const summaryContainer = document.getElementById('order-summary');
+                const itemsContainer = document.getElementById('order-items');
+                const totalsContainer = document.getElementById('order-totals');
+
+                summaryContainer.classList.remove('hidden');
+
+                itemsContainer.innerHTML = lastOrder.items.map(item => `
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600 dark:text-gray-300">${item.quantity}x ${item.name}</span>
+                        <span class="font-bold">$${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>
+                `).join('');
+
+                const discountVal = lastOrder.subtotal * lastOrder.discount;
+                totalsContainer.innerHTML = `
+                    <div class="flex justify-between">
+                        <span>Subtotal:</span>
+                        <span>$${lastOrder.subtotal.toFixed(2)}</span>
+                    </div>
+                    ${discountVal > 0 ? `
+                    <div class="flex justify-between text-green-500">
+                        <span>Descuento (${lastOrder.discount * 100}%):</span>
+                        <span>-$${discountVal.toFixed(2)}</span>
+                    </div>` : ''}
+                    <div class="flex justify-between text-lg font-bold pt-2 border-t dark:border-gray-600 mt-2">
+                        <span>Total Pagado:</span>
+                        <span class="text-[#3498db]">$${lastOrder.total.toFixed(2)}</span>
+                    </div>
+                `;
+                
+                // Opcional: Limpiar el pedido guardado después de mostrarlo
+                // localStorage.removeItem('lastOrder');
+            }
+
+            // Lógica para imprimir
+            document.getElementById('print-order')?.addEventListener('click', () => {
+                window.print();
+            });
+        });
+    </script>
+
+    <style>
+        @keyframes bounce-short {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-short {
+            animation: bounce-short 2s ease-in-out infinite;
+        }
+
+        @media print {
+            /* Ocultar todo excepto el resumen del pedido */
+            header, footer, .no-print, #print-order, .animate-bounce-short > *:not(#order-summary), .animate-bounce-short h1, .animate-bounce-short p, .animate-bounce-short .space-y-4, .animate-bounce-short .w-20 {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            #order-summary {
+                display: block !important;
+                box-shadow: none !important;
+                border: 1px solid #eee !important;
+                margin: 0 !important;
+                width: 100% !important;
+            }
+        }
+    </style>
+</body>
+</html>

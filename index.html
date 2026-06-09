@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCenter - Expertos en Computación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <!-- SDK de EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("TU_PUBLIC_KEY"); // Reemplaza con tu Public Key de EmailJS
+        })();
+    </script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .animate-float-tech {
+            animation: float 4s ease-in-out infinite;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-[#f4f7f6] text-[#333] dark:bg-gray-900 dark:text-gray-100 font-sans leading-relaxed transition-colors duration-300">
+
+    <header class="bg-[#2c3e50] dark:bg-gray-950 text-white py-4 sticky top-0 z-50 shadow-md transition-all duration-300">
+        <nav class="max-w-6xl mx-auto flex flex-wrap justify-between items-center px-6">
+            <div class="logo"><h2 class="text-2xl font-bold tracking-tight">TechCenter</h2></div>
+
+            <div class="flex items-center gap-2 order-2 md:order-3">
+            <!-- Botón Modo Oscuro -->
+            <button id="dark-mode-toggle" class="p-2 rounded-full hover:bg-white/10 transition-colors focus:outline-none">
+                <svg id="moon-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                <svg id="sun-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
+            </button>
+
+            <!-- Botón Carrito -->
+            <button id="cart-toggle" class="relative p-2 rounded-full hover:bg-white/10 transition-colors focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+            </button>
+            </div>
+
+            <!-- Botón Menú Móvil -->
+            <button id="menu-btn" class="md:hidden block focus:outline-none order-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+
+            <div id="menu" class="hidden w-full md:flex md:w-auto md:items-center gap-6 mt-4 md:mt-0 text-center pb-4 md:pb-0">
+                <a href="#inicio" class="font-bold hover:text-[#3498db] transition-colors">Inicio</a>
+                <a href="#equipos" class="font-bold hover:text-[#3498db] transition-colors">Equipos</a>
+                <a href="#galeria" class="font-bold hover:text-[#3498db] transition-colors">Galería</a>
+                <a href="#nosotros" class="font-bold hover:text-[#3498db] transition-colors">Nosotros</a>
+                <a href="#contacto" class="font-bold hover:text-[#3498db] transition-colors">Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="relative h-[500px] md:h-[600px] overflow-hidden flex flex-col justify-center items-center text-white text-center px-5" id="inicio">
+        <!-- Video de Fondo -->
+        <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1350&q=80" class="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-circuit-board-details-4433-large.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+        </video>
+        
+        <!-- Overlay Oscuro para legibilidad -->
+        <div class="absolute z-10 w-full h-full bg-black/60"></div>
+        
+        <!-- Contenido Hero -->
+        <div class="relative z-20 reveal-card opacity-0 translate-y-10 transition-all duration-1000">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight glitch" data-text="Potencia sin Límites">Potencia sin Límites</h1>
+            <p class="text-xl md:text-2xl mb-8 font-light text-gray-200">Hardware de vanguardia para los retos del mañana.</p>
+            <a href="#equipos" class="bg-[#3498db] hover:bg-[#2980b9] text-white px-8 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-xl inline-block">
+                Explorar Catálogo
+            </a>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto my-10 px-5">
+        <h2 id="equipos" class="text-center text-3xl font-bold mb-10">Nuestras Categorías</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- Tarjeta 1 -->
+            <div class="reveal-card opacity-0 translate-y-10 scale-95 bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all duration-700 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-[#3498db]/20 border border-transparent hover:border-[#3498db]/30 group">
+                <div class="p-8 text-center">
+                    <div class="w-16 h-16 bg-[#3498db]/10 text-[#3498db] rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 21h6l-.75-4M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Laptops de Trabajo</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">Potencia y portabilidad para profesionales que no se detienen.</p>
+                    <a href="#" class="bg-[#3498db] hover:bg-[#2980b9] text-white px-6 py-2 rounded-md mt-4 inline-block transition-colors">Ver Modelos</a>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="reveal-card opacity-0 translate-y-10 scale-95 bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all duration-700 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-[#3498db]/20 border border-transparent hover:border-[#3498db]/30 group">
+                <div class="p-8 text-center">
+                    <div class="w-16 h-16 bg-[#3498db]/10 text-[#3498db] rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">PC Gaming</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">Configuraciones personalizadas con los últimos componentes del mercado.</p>
+                    <a href="#" class="bg-[#3498db] hover:bg-[#2980b9] text-white px-6 py-2 rounded-md mt-4 inline-block transition-colors">Configurar PC</a>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="reveal-card opacity-0 translate-y-10 scale-95 bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all duration-700 ease-out hover:-translate-y-3 hover:shadow-2xl hover:shadow-[#3498db]/20 border border-transparent hover:border-[#3498db]/30 group">
+                <div class="p-8 text-center">
+                    <div class="w-16 h-16 bg-[#3498db]/10 text-[#3498db] rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Servicio Técnico</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">Mantenimiento preventivo y reparación de hardware especializado.</p>
+                    <a href="#" class="bg-[#3498db] hover:bg-[#2980b9] text-white px-6 py-2 rounded-md mt-4 inline-block transition-colors">Pedir Cita</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sección de Ofertas del Día -->
+    <section id="ofertas" class="bg-gray-100 dark:bg-gray-900/50 py-20 px-5 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
+                <h2 class="text-3xl font-bold">Ofertas del Día</h2>
+                <!-- Contador Regresivo -->
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md flex gap-4 text-center border border-gray-200 dark:border-gray-700">
+                    <div>
+                        <span id="days" class="block text-2xl font-bold text-[#3498db]">00</span>
+                        <span class="text-xs uppercase font-semibold text-gray-500">Días</span>
+                    </div>
+                    <div class="text-2xl font-bold text-gray-300">:</div>
+                    <div>
+                        <span id="hours" class="block text-2xl font-bold text-[#3498db]">00</span>
+                        <span class="text-xs uppercase font-semibold text-gray-500">Horas</span>
+                    </div>
+                    <div class="text-2xl font-bold text-gray-300">:</div>
+                    <div>
+                        <span id="minutes" class="block text-2xl font-bold text-[#3498db]">00</span>
+                        <span class="text-xs uppercase font-semibold text-gray-500">Min</span>
+                    </div>
+                    <div class="text-2xl font-bold text-gray-300">:</div>
+                    <div>
+                        <span id="seconds" class="block text-2xl font-bold text-[#3498db]">00</span>
+                        <span class="text-xs uppercase font-semibold text-gray-500">Seg</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Producto Oferta 1 -->
+                <div class="reveal-card opacity-0 translate-y-10 bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg transition-all duration-700 ease-out relative group hover:shadow-2xl hover:shadow-[#3498db]/10">
+                    <span class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold z-10">¡OFERTA!</span>
+                    <img src="https://images.memory.com.ar/img/28346" alt="SSD 1TB" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500 animate-float-tech" onerror="this.src='https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80'">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">SSD Kingston 1TB NV2</h3>
+                            <span class="text-sm text-green-500 font-bold italic">En Stock</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">M.2 NVMe PCIe 4.0. Velocidad de lectura hasta 3500MB/s.</p>
+                        <div class="flex justify-between items-center gap-2">
+                            <div>
+                                <span class="text-gray-400 line-through text-sm">$95.000</span>
+                                <span class="block text-2xl font-bold text-[#3498db]">$78.500</span>
+                            </div>
+                            <div class="flex items-center bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+                                <input type="number" value="1" min="1" class="product-qty w-10 bg-transparent text-center focus:outline-none font-bold text-sm" title="Cantidad">
+                                <button 
+                                    class="add-to-cart bg-[#3498db] hover:bg-[#2980b9] text-white p-2 rounded-full transition-colors shadow-lg"
+                                    data-id="1" data-name="SSD Kingston 1TB" data-price="78500" data-img="https://images.unsplash.com/photo-1544652478-6653e09f18a2?auto=format&fit=crop&w=800&q=80" data-limited="true">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto Oferta 2 -->
+                <div class="reveal-card opacity-0 translate-y-10 bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg transition-all duration-700 ease-out relative group">
+                    <span class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold z-10">¡OFERTA!</span>
+                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80" alt="Memoria RAM" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">RAM 16GB DDR4 3200</h3>
+                            <span class="text-sm text-green-500 font-bold italic">En Stock</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Módulo de alta velocidad para multitarea sin límites.</p>
+                        <div class="flex justify-between items-center gap-2">
+                            <div>
+                                <span class="text-gray-400 line-through text-sm">$48.000</span>
+                                <span class="block text-2xl font-bold text-[#3498db]">$39.900</span>
+                            </div>
+                            <div class="flex items-center bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+                                <input type="number" value="1" min="1" class="product-qty w-10 bg-transparent text-center focus:outline-none font-bold text-sm" title="Cantidad">
+                                <button 
+                                    class="add-to-cart bg-[#3498db] hover:bg-[#2980b9] text-white p-2 rounded-full transition-colors shadow-lg"
+                                    data-id="2" data-name="RAM 16GB DDR4" data-price="39900" data-img="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80" data-limited="true">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto Oferta 3 -->
+                <div class="reveal-card opacity-0 translate-y-10 bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg transition-all duration-700 ease-out relative group">
+                    <span class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold z-10">¡OFERTA!</span>
+                    <img src="https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=800&q=80" alt="Teclado Oferta" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Teclado Mecánico RGB</h3>
+                            <span class="text-sm text-green-500 font-bold italic">En Stock</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Switches Blue, Anti-ghosting, Iluminación personalizable.</p>
+                        <div class="flex justify-between items-center gap-2">
+                            <div>
+                                <span class="text-gray-400 line-through text-sm">$22.000</span>
+                                <span class="block text-2xl font-bold text-[#3498db]">$15.900</span>
+                            </div>
+                            <div class="flex items-center bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+                                <input type="number" value="1" min="1" class="product-qty w-10 bg-transparent text-center focus:outline-none font-bold text-sm" title="Cantidad">
+                                <button 
+                                    class="add-to-cart bg-[#3498db] hover:bg-[#2980b9] text-white p-2 rounded-full transition-colors shadow-lg"
+                                    data-id="3" data-name="Teclado Mecánico RGB" data-price="15900" data-img="https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=800&q=80">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Galería -->
+    <section id="galeria" class="max-w-6xl mx-auto my-20 px-5 reveal-card opacity-0 translate-y-10 transition-all duration-700 ease-out">
+        <h2 class="text-center text-3xl font-bold mb-10">Nuestra Tienda</h2>
+
+        <!-- Filtros de Galería -->
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+            <button class="filter-btn active bg-[#3498db] text-white px-4 py-2 rounded-md transition-colors" data-filter="all">Todos</button>
+            <button class="filter-btn bg-gray-200 dark:bg-gray-700 hover:bg-[#3498db] hover:text-white px-4 py-2 rounded-md transition-colors" data-filter="hardware">Hardware</button>
+            <button class="filter-btn bg-gray-200 dark:bg-gray-700 hover:bg-[#3498db] hover:text-white px-4 py-2 rounded-md transition-colors" data-filter="setups">Setups</button>
+            <button class="filter-btn bg-gray-200 dark:bg-gray-700 hover:bg-[#3498db] hover:text-white px-4 py-2 rounded-md transition-colors" data-filter="gaming">Gaming</button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80" alt="Hardware" data-category="hardware" class="gallery-img w-full h-48 object-cover rounded-lg cursor-pointer hover:scale-105 transition-all duration-500 transform">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="Setup" data-category="setups" class="gallery-img w-full h-48 object-cover rounded-lg cursor-pointer hover:scale-105 transition-all duration-500 transform">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Gaming" data-category="gaming" class="gallery-img w-full h-48 object-cover rounded-lg cursor-pointer hover:scale-105 transition-all duration-500 transform">
+            <img src="https://images.unsplash.com/photo-1587202376775-822938d7bf3b?auto=format&fit=crop&w=800&q=80" alt="Componentes" data-category="hardware" class="gallery-img w-full h-48 object-cover rounded-lg cursor-pointer hover:scale-105 transition-all duration-500 transform">
+        </div>
+    </section>
+
+    <!-- Sección de Ubicación (Nosotros) -->
+    <section id="nosotros" class="max-w-6xl mx-auto my-20 px-5 reveal-card opacity-0 translate-y-10 transition-all duration-700 ease-out">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+            <!-- Información de Contacto -->
+            <div class="p-8 md:w-1/3 flex flex-col justify-center">
+                <h2 class="text-3xl font-bold mb-4">Dónde Estamos</h2>
+                <p class="mb-4 text-gray-600 dark:text-gray-300">Visítanos en nuestra tienda física para recibir asesoría personalizada y ver nuestros equipos en acción.</p>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-[#3498db]/10 p-2 rounded-full text-[#3498db]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                        <span>Calle Tecnología 123, Ciudad Tech</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-[#3498db]/10 p-2 rounded-full text-[#3498db]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <span>Lun - Vie: 9am - 7pm</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Mapa de Google -->
+            <div class="h-[350px] md:h-auto md:w-2/3">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.8354345093647!2d144.9537353153166!3d-37.816279742021234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0xf577d15f4b21844a!2sMelbourne%20Central!5e0!3m2!1sen!2sau!4v1614131584345!5m2!1sen!2sau" 
+                    class="w-full h-full border-0 grayscale dark:invert-[0.85] dark:hue-rotate-180 transition-all duration-500" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="max-w-4xl mx-auto my-20 px-5 reveal-card opacity-0 translate-y-10 transition-all duration-700 ease-out">
+        <h2 class="text-center text-3xl font-bold mb-10">Contáctanos</h2>
+        <form id="contact-form" class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg" novalidate>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label for="name" class="block mb-2 font-semibold">Nombre</label>
+                    <input type="text" id="name" name="name" class="w-full px-4 py-2 border dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#3498db]" placeholder="Tu nombre">
+                    <p id="name-error" class="text-red-500 text-sm mt-1 hidden">El nombre es requerido.</p>
+                </div>
+                <div>
+                    <label for="email" class="block mb-2 font-semibold">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" class="w-full px-4 py-2 border dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#3498db]" placeholder="tu@email.com">
+                    <p id="email-error" class="text-red-500 text-sm mt-1 hidden">Ingresa un correo válido.</p>
+                </div>
+            </div>
+            <div class="mb-6">
+                <label for="message" class="block mb-2 font-semibold">Mensaje</label>
+                <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#3498db]" placeholder="¿En qué podemos ayudarte?"></textarea>
+                <p id="message-error" class="text-red-500 text-sm mt-1 hidden">El mensaje no puede estar vacío.</p>
+            </div>
+            <button type="submit" class="w-full bg-[#3498db] hover:bg-[#2980b9] text-white font-bold py-3 rounded-md transition-colors">
+                Enviar Mensaje
+            </button>
+        </form>
+    </section>
+
+    <!-- Modal de Galería (Lightbox) -->
+    <div id="gallery-modal" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <button id="close-modal" class="absolute top-5 right-5 text-white hover:text-[#3498db] transition-colors">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <img id="modal-img" src="" alt="Vista ampliada" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl transition-transform duration-300 scale-95">
+    </div>
+
+    <footer class="bg-[#2c3e50] dark:bg-gray-950 text-white pt-12 pb-8 mt-12 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <!-- Columna 1: Info -->
+            <div>
+                <h2 class="text-2xl font-bold mb-4 tracking-tight">TechCenter</h2>
+                <p class="text-gray-300 dark:text-gray-400">
+                    Tu socio confiable en soluciones tecnológicas y hardware de alto rendimiento para gaming y trabajo profesional.
+                </p>
+            </div>
+            <!-- Columna 2: Enlaces Rápidos -->
+            <div>
+                <h3 class="text-lg font-bold mb-4">Enlaces Rápidos</h3>
+                <ul class="space-y-2 text-gray-300 dark:text-gray-400">
+                    <li><a href="#inicio" class="hover:text-[#3498db] transition-colors">Inicio</a></li>
+                    <li><a href="#equipos" class="hover:text-[#3498db] transition-colors">Equipos</a></li>
+                    <li><a href="#galeria" class="hover:text-[#3498db] transition-colors">Galería</a></li>
+                    <li><a href="#nosotros" class="hover:text-[#3498db] transition-colors">Nosotros</a></li>
+                    <li><a href="#contacto" class="hover:text-[#3498db] transition-colors">Contacto</a></li>
+                </ul>
+            </div>
+            <!-- Columna 3: Redes Sociales -->
+            <div>
+                <h3 class="text-lg font-bold mb-4">Síguenos</h3>
+                <div class="flex justify-center md:justify-start gap-4">
+                    <a href="#" class="bg-white/10 p-2 rounded-full hover:bg-[#3498db] transition-all duration-300" aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1V12h3l-.5 3H13v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+                    </a>
+                    <a href="#" class="bg-white/10 p-2 rounded-full hover:bg-[#3498db] transition-all duration-300" aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 2h10c2.76 0 5 2.24 5 5v10c0 2.76-2.24 5-5 5H7c-2.76 0-5-2.24-5-5V7c0-2.76 2.24-5 5-5zm0 2c-1.66 0-3 1.34-3 3v10c0 1.66 1.34 3 3 3h10c1.66 0 3-1.34 3-3V7c0-1.66-1.34-3-3-3H7zm9 3.5a1 1 0 110-2 1 1 0 010 2zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
+                    </a>
+                    <a href="#" class="bg-white/10 p-2 rounded-full hover:bg-[#3498db] transition-all duration-300" aria-label="LinkedIn">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 mt-12 pt-8 text-center text-sm text-gray-400">
+            <p>&copy; 2023 TechCenter - Innovación en Computación. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Sidebar del Carrito -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white dark:bg-gray-800 shadow-2xl z-[150] translate-x-full transition-transform duration-300">
+        <div class="flex flex-col h-full">
+            <div class="p-6 border-b dark:border-gray-700 flex justify-between items-center">
+                <h2 class="text-xl font-bold">Tu Carrito</h2>
+                <button id="close-cart" class="text-gray-500 hover:text-black dark:hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Los items se cargarán aquí -->
+            </div>
+            
+            <div class="p-6 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+                <!-- Cupones -->
+                <div class="mb-4">
+                    <div class="flex gap-2">
+                        <input type="text" id="coupon-input" class="flex-1 px-3 py-2 border dark:border-gray-600 dark:bg-gray-700 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#3498db]" placeholder="Cupón">
+                        <button id="apply-coupon" class="bg-gray-200 dark:bg-gray-700 px-4 py-2 rounded-md text-sm font-bold hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">Aplicar</button>
+                    </div>
+                    <p id="coupon-message" class="text-xs mt-2 hidden"></p>
+                </div>
+
+                <div class="space-y-2 mb-4 text-sm border-b dark:border-gray-700 pb-2">
+                    <div class="flex justify-between">
+                        <span>Subtotal:</span>
+                        <span id="cart-subtotal">$0</span>
+                    </div>
+                    <div id="cart-discount-row" class="flex justify-between text-green-500 hidden">
+                        <span>Descuento:</span>
+                        <span id="cart-discount-val">-$0</span>
+                    </div>
+                    <div id="free-shipping-msg" class="text-center text-green-600 dark:text-green-400 font-bold pt-2 hidden">
+                        ¡Tu pedido califica para Envío Gratis!
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center mb-4 text-xl font-bold">
+                    <span>Total:</span>
+                    <span id="cart-total">ARS 0</span>
+                </div>
+                <p id="limit-message" class="text-xs text-red-500 mb-4 hidden font-bold text-center">¡Atención! Solo se permiten hasta 5 unidades en total de productos seleccionados.</p>
+                <!-- Botón de Finalizar Compra -->
+                <button id="checkout-btn" class="w-full bg-[#3498db] hover:bg-[#2980b9] text-white font-bold py-3 rounded-md mt-4 transition-colors hidden">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
